@@ -1,0 +1,68 @@
+package: libqt6network6t64
+
+essential:
+  - libqt6network6t64_copyright
+
+slices:
+  core:
+    essential:
+      - libbrotli1_libs
+      - libc6_libs
+      - libgcc-s1_libs
+      - libglib2.0-0t64_libs
+      - libgssapi-krb5-2_libs
+      - libproxy1v5_libs
+      - libqt6core6t64_libs
+      - libqt6dbus6t64_libs
+      - libstdc++6_libs
+      - libzstd1_libs
+      - zlib1g_libs
+    contents:
+      /usr/lib/*-linux-*/libQt6Network.so.6*:
+
+  libqcertonlybackend:
+    essential:
+      - libqt6network6t64_core
+    contents:
+      /usr/lib/*-linux-*/qt6/plugins/tls/libqcertonlybackend.so:
+
+  libqopensslbackend:
+    essential:
+      - libqt6network6t64_core
+    contents:
+      /usr/lib/*-linux-*/qt6/plugins/tls/libqopensslbackend.so:
+
+
+  libqnetworkmanager:
+    essential:
+      - libqt6network6t64_core
+    contents:
+      /usr/lib/*-linux-*/qt6/plugins/networkinformation/libqnetworkmanager.so:
+
+  libqglib:
+    essential:
+      - libqt6network6t64_core
+    contents:
+      /usr/lib/*-linux-*/qt6/plugins/networkinformation/libqglib.so:
+
+  tls:
+    essential:
+      - libqt6network6t64_core
+      - libqt6network6t64_libqcertonlybackend
+      - libqt6network6t64_libqopensslbackend
+
+  networkinformation:
+    essential:
+      - libqt6network6t64_core
+      - libqt6network6t64_libqnetworkmanager
+      - libqt6network6t64_libqglib
+
+  libs:
+    essential:
+      - libqt6network6t64_core
+      - libqt6network6t64_tls
+      - libqt6network6t64_networkinformation
+
+  copyright:
+    contents:
+      /usr/share/doc/libqt6network6t64/copyright:
